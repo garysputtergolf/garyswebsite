@@ -1,5 +1,5 @@
 // AUTO-GENERATED FILE - DO NOT EDIT MANUALLY
-// Updated: 2026-09-23T17:41:23.209Z
+// Updated: 2026-10-30T06:10:32.402Z
 
 const MENU_DATA = {
     "activities": {
@@ -378,9 +378,9 @@ const MENU_DATA = {
 };
 
 const ANNOUNCEMENTS_DATA = {
-    "text": "Come to Gary's before we close on September 13th!!",
+    "text": "Closed for the season. See you next SUMMER!!",
     "startDate": "8/31/2026",
-    "endDate": "9/13/2026"
+    "endDate": "5/16/2027"
 };
 
 const HOURS_DATA = {
