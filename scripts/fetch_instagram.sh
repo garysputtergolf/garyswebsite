@@ -76,11 +76,12 @@ if [ -n "$GH_TOKEN" ]; then
   # Extract the new token using jq
   NEW_TOKEN=$(echo "$RESPONSE" | jq -r '.access_token // empty' 2>/dev/null)
 
-  # Check if we got a valid token back before overwriting
+  # A refresh may extend the same token in place, so only update the secret
+  # when Instagram actually returns a different token.
   if [ -n "$NEW_TOKEN" ] && [ "$NEW_TOKEN" != "null" ]; then
-    # Use GitHub CLI to update the secret
-    # GITHUB_REPOSITORY is automatically set by GitHub Actions
-    if echo "$NEW_TOKEN" | gh secret set INSTAGRAMACCESSTOKEN --repo "$GITHUB_REPOSITORY"; then
+    if [ "$NEW_TOKEN" = "$INSTAGRAMACCESSTOKEN" ]; then
+      echo "Instagram token renewed without a secret change."
+    elif echo "$NEW_TOKEN" | gh secret set INSTAGRAMACCESSTOKEN --repo "$GITHUB_REPOSITORY"; then
       echo "Successfully refreshed and updated the Instagram access token secret."
     else
       echo "Error: Instagram token refresh succeeded, but updating the GitHub secret failed."
