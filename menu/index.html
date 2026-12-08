@@ -1,144 +1,47 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <title>Menu & Pricing | Gary's Family Resort</title>
-    <meta name="description"
-        content="Check out our menu and prices for mini golf, camping, and the famous Jiffy Pup restaurant.">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-        href="https://fonts.googleapis.com/css2?family=Passion+One:wght@400;700&family=Rokkitt:wght@500;700&family=Averia+Serif+Libre:ital,wght@0,300;0,400;0,700;1,300;1,400;1,700&family=Outfit:wght@300;400;600;700;800&display=swap"
-        rel="stylesheet">
-    <script src="https://unpkg.com/@phosphor-icons/web"></script>
-    <link rel="icon" type="image/png" href="../assets/images/logo.png">
-    <link rel="stylesheet" href="../style.css?v=36">
-
-    <!-- Menu Data & Script -->
-    <script src="../assets/js/menu_data.js"></script>
-    <script src="../script.js?v=8" defer></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>Menu & Prices | Gary's Family Resort</title>
+  <meta name="description" content="See current prices for Gary's activities and the Jiffy Pup Restaurant menu in Coudersport, Pennsylvania.">
+  <link rel="canonical" href="https://garysfamilyresort.com/menu/">
+  <meta property="og:type" content="website"><meta property="og:title" content="Menu & Prices | Gary's Family Resort"><meta property="og:description" content="See current activities, prices, and the Jiffy Pup Restaurant menu."><meta property="og:url" content="https://garysfamilyresort.com/menu/"><meta property="og:image" content="https://garysfamilyresort.com/assets/images/ourHistory.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <script src="https://unpkg.com/@phosphor-icons/web"></script>
+  <link rel="icon" href="../assets/images/testLogo.svg">
+  <link rel="stylesheet" href="../demo.css?v=16">
+  <link rel="stylesheet" href="menu-redesign.css?v=4">
+  <script src="../assets/js/menu_data.js?v=20261208"></script>
+  <script src="../script.js?v=13" defer></script>
 </head>
+<body class="menu-page-new">
+  <div id="announcement-bar"><div class="container announcement-inner"><span><i class="ph-fill ph-megaphone"></i><span id="announcement-text"></span></span><a href="#hours">See hours <i class="ph ph-arrow-right"></i></a></div></div>
+  <header id="main-header"><div class="container header-content">
+    <a href="../" class="logo"><img src="../assets/images/logo-header.svg?v=20261014" alt="Gary's Family Resort"></a>
+    <nav id="main-nav" aria-label="Main navigation"><ul><li><a href="../#contact">Visit</a></li><li><a href="../#experiences">Things to Do</a></li><li><a href="./" aria-current="page">Food</a></li><li><a href="../cabins/">Cabins</a></li><li><a href="../#story">Our Story</a></li><li><a class="btn btn-primary" href="https://www.camplife.com/1395/reservation/step1" target="_blank" rel="noopener">Book Your Stay</a></li></ul></nav>
+    <button class="mobile-menu-toggle" aria-label="Toggle menu"><span></span><span></span><span></span></button>
+  </div></header>
 
-<body class="menu-page">
-    <div id="announcement-bar">
-        <div class="container">
-            <i class="ph-fill ph-megaphone"></i>
-            <span id="announcement-text"></span>
-        </div>
-    </div>
-    <header id="main-header">
-        <div class="container header-content">
-            <a href="../" class="logo">
-                <img src="../assets/images/logo.png" alt="Gary's Logo">
-            </a>
-            <nav id="main-nav">
-                <ul>
-                    <li><a href="../">Home</a></li>
-                    <li><a href="../#about">About</a></li>
-                    <li><a href="./" class="active">Menu & Prices</a></li>
-                    <li><a href="../cabins/">Cabins</a></li>
-                    <li><a href="../#instagram-feed">Experience</a></li>
-                    <li><a href="../#contact">Contact</a></li>
-                    <li><a href="https://www.camplife.com/1395/reservation/step1" target="_blank"
-                            class="btn btn-primary">Book Now</a></li>
-                </ul>
-            </nav>
-            <button class="mobile-menu-toggle" aria-label="Toggle Menu">
-                <span></span>
-                <span></span>
-                <span></span>
-            </button>
-        </div>
-    </header>
+  <main>
+    <section class="menu-hero">
+      <img src="../assets/images/ourHistory.jpg" alt="The Jiffy Pup Restaurant at Gary's Family Resort">
+      <div class="menu-hero-shade"></div>
+      <div class="container menu-hero-content"><div class="heritage-mark"><span>Gary’s Family Resort</span><i class="ph-fill ph-fork-knife"></i><span>Current pricing</span></div><h1>Come hungry.<br><em>Leave happy.</em></h1><p>Family-friendly food, classic treats, and outdoor fun in the hills of Potter County.</p><a class="takeout-link" href="tel:8142747220"><i class="ph ph-phone"></i><span><small>Want takeout?</small>Call the Jiffy Pup Restaurant at (814) 274-7220</span></a></div>
+    </section>
 
-    <main>
-        <section class="page-header">
-            <div class="container fade-in">
-                <span class="subtitle">Experience Gary's Family Resort</span>
-                <h1>Menu & Pricing</h1>
-                <div class="divider divider-swoop"></div>
-                <p>Great fun and delicious food at family-friendly&nbsp;prices.</p>
-                <div class="takeout-call mt-3">
-                    <i class="ph ph-phone"></i>
-                    <span>Want Takeout? Call the restaurant at <a href="tel:8142747220" style="white-space: nowrap;">(814) 274-7220</a></span>
-                </div>
-            </div>
-        </section>
+    <section id="menu-section" class="menu-content section-padding"><div class="container">
+      <div class="menu-intro"><div><span class="eyebrow">Choose a menu</span><h2>Fun first.<br>Food after.</h2></div><p>Plan a day of outdoor fun, grab a family favorite, and save room for something sweet.</p></div>
+      <div class="menu-tabs" aria-label="Menu categories"><button class="tab-btn active" data-tab="activities">Fun & Activities</button><button class="tab-btn" data-tab="food">Jiffy Pup Restaurant</button></div>
+      <div id="menu-container" aria-live="polite"></div>
+      <div class="menu-note"><i class="ph ph-info"></i><p>Prices are subject to change. Please ask your server for details.</p></div>
+    </div></section>
 
-        <section id="menu-section" class="section-padding">
-            <div class="container">
-                <!-- Tab Navigation -->
-                <div class="menu-tabs">
-                    <button class="tab-btn active" data-tab="activities">Fun & Activities</button>
-                    <button class="tab-btn" data-tab="food">Jiffy Pup Restaurant</button>
-                </div>
+    <section id="hours" class="menu-hours section-padding"><div class="container menu-hours-layout"><div><span class="eyebrow light">Before you visit</span><h2 id="season-status-title">A summer day<br>well spent.</h2><p id="season-status-copy">Come for a round, stay for a Jiffy Pup, and leave a little room for ice cream.</p></div><div class="menu-hours-list"><div class="menu-hours-title"><span id="hours-label">Current hours and season dates</span><i class="ph ph-arrow-down-right"></i></div><div id="footer-hours-container"></div><p>Weather and special events can affect hours. Call before making a long trip.</p></div></div></section>
 
-                <!-- Dynamic Menu Content -->
-                <div id="menu-container">
-                    <!-- Content will be injected by script.js -->
-                </div>
+    <section class="menu-contact section-padding"><div class="container menu-contact-inner"><div><span class="eyebrow">Questions or takeout?</span><h2>Give Gary’s a call.</h2></div><div class="menu-phone-group"><i class="ph ph-phone"></i><div><a href="tel:8142749401"><small>Resort</small>(814) 274-9401</a><a href="tel:8142747220"><small>Jiffy Pup Restaurant</small>(814) 274-7220</a></div></div><a class="btn btn-primary btn-large" href="../#contact">Directions & contact</a></div></section>
+  </main>
 
-                <div class="menu-footer text-center">
-                    <p class="small-text">* Prices subject to change. Please ask server for details.</p>
-                </div>
-            </div>
-        </section>
-    </main>
-
-    <footer>
-        <div class="container footer-grid">
-            <div class="footer-col brand-col">
-                <a href="../" class="footer-logo">
-                    <img src="../assets/images/logo.png" alt="Gary's Logo" class="footer-logo-img">
-                </a>
-                <span class="footer-tagline">Gary's Family Resort!</span>
-                <p class="est-text">Est. 1961</p>
-                <div class="footer-socials">
-                    <a href="https://www.facebook.com/profile.php?id=100063710003075" target="_blank"
-                        aria-label="Facebook"><i class="ph-fill ph-facebook-logo"></i></a>
-                    <a href="https://www.instagram.com/garysfamilyresort/" target="_blank"
-                        aria-label="Instagram"><i class="ph-fill ph-instagram-logo"></i></a>
-                    <a href="https://www.tiktok.com/@garysfamilyresort" target="_blank" aria-label="TikTok"><i
-                            class="ph-fill ph-tiktok-logo"></i></a>
-                </div>
-            </div>
-            
-            <div class="footer-col links-col">
-                <h4 class="footer-heading">Explore</h4>
-                <ul class="footer-links-list">
-                    <li><a href="../">Home</a></li>
-                    <li><a href="../#about">About</a></li>
-                    <li><a href="./">Menu & Prices</a></li>
-                    <li><a href="../cabins/">Cabins</a></li>
-                    <li><a href="https://www.camplife.com/1395/reservation/step1" target="_blank">Book Now</a></li>
-                </ul>
-            </div>
-
-            <div class="footer-col hours-col">
-                <h4 class="footer-heading">Hours</h4>
-                <div id="footer-hours-container">
-                    <!-- Loaded dynamically -->
-                </div>
-            </div>
-            
-            <div class="footer-col contact-col">
-                <h4 class="footer-heading">Visit Us</h4>
-                <p>156 Cherry Springs Road,<br>Coudersport, PA 16915</p>
-                <p>
-                    <strong>Restaurant:</strong> <a href="tel:8142747220">(814) 274-7220</a><br>
-                    <strong>Business:</strong> <a href="tel:8142749401">(814) 274-9401</a>
-                </p>
-            </div>
-        </div>
-        <div class="container footer-bottom">
-            <div class="copyright">
-                &copy; <span id="current-year">2024</span> Gary's Family Resort. All Rights Reserved.
-                <span class="footer-bottom-separator">|</span>
-                <a href="../privacy-policy/" class="footer-privacy-link">Privacy Policy</a>
-            </div>
-        </div>
-    </footer>
+  <footer><div class="container footer-main"><div class="footer-brand"><a href="../" aria-label="Gary's Family Resort home"><img src="../assets/images/logo-footer.svg?v=20261014" alt="Gary's Family Resort"></a><p>Fun, food, and camping in Potter County since 1961.</p></div><div><h4>Explore</h4><a href="../#experiences">Things to do</a><a href="./">Menu & prices</a><a href="../cabins/">Cabins</a></div><div><h4>Visit</h4><a href="../#contact">Directions</a><a href="mailto:garysfamilyresort@gmail.com">Email Gary’s</a><a href="../privacy-policy/">Privacy policy</a></div><div class="footer-book"><h4>Your cabin is waiting.</h4><a class="btn btn-gold" href="https://www.camplife.com/1395/reservation/step1" target="_blank" rel="noopener">Book your stay</a></div></div><div class="container footer-bottom"><span>© <span id="current-year">2026</span> Gary’s Family Resort</span><div><a href="https://www.facebook.com/profile.php?id=100063710003075" target="_blank" rel="noopener">Facebook</a><a href="https://www.instagram.com/garysfamilyresort/" target="_blank" rel="noopener">Instagram</a><a href="https://www.tiktok.com/@garysfamilyresort" target="_blank" rel="noopener">TikTok</a></div></div></footer>
 </body>
 </html>

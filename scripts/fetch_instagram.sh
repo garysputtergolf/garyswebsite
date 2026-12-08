@@ -52,39 +52,15 @@ if [ $? -ne 0 ]; then
   exit 1
 fi
 
-# Generate the new JSON payload to a temporary file
-TMP_JSON=$(mktemp)
-echo "$response" | jq '{data: [.data | limit(4; .[]) | del(.media_url, .thumbnail_url)]}' > "$TMP_JSON"
-
-# If the JSON precisely matches what we already have, exit gracefully without touching binaries!
-if [ -f "assets/instagram_feed.json" ] && cmp -s "$TMP_JSON" assets/instagram_feed.json; then
-  echo "No new Instagram posts detected. Exiting gracefully without updates."
-  rm "$TMP_JSON"
-  exit 0
+if ! echo "$response" | jq -e '.data | type == "array" and length > 0' >/dev/null; then
+  echo "Error: Instagram returned no posts. Keeping the existing feed."
+  exit 1
 fi
 
-# The feed has changed! Overwrite the old JSON and proceed to wipe and download new imagery
-mv "$TMP_JSON" assets/instagram_feed.json
-
-mkdir -p assets/ig_media
-
-# Clear out any past images before storing the latest 4 to save space
-rm -f assets/ig_media/*
-
-# Download images
-echo "$response" | jq -c '.data | limit(4; .[])' | while read -r post; do
-  id=$(echo "$post" | jq -r '.id')
-  media_type=$(echo "$post" | jq -r '.media_type')
-  if [ "$media_type" = "VIDEO" ]; then
-    url=$(echo "$post" | jq -r '.thumbnail_url')
-  else
-    url=$(echo "$post" | jq -r '.media_url')
-  fi
-  # Download and save as id.jpg
-  fetch_with_retry "$url" "assets/ig_media/${id}.jpg"
-done
-
-echo "Successfully wrote assets/instagram_feed.json"
+TMP_DIR=$(mktemp -d)
+trap 'rm -rf -- "$TMP_DIR"' EXIT
+TMP_JSON="$TMP_DIR/feed.json"
+echo "$response" | jq '{data: [.data | limit(4; .[]) | del(.media_url, .thumbnail_url)]}' > "$TMP_JSON"
 
 # --- Token Renewal Section ---
 # Instagram long-lived tokens expire after 60 days. 
@@ -104,13 +80,62 @@ if [ -n "$GH_TOKEN" ]; then
   if [ -n "$NEW_TOKEN" ] && [ "$NEW_TOKEN" != "null" ]; then
     # Use GitHub CLI to update the secret
     # GITHUB_REPOSITORY is automatically set by GitHub Actions
-    echo "$NEW_TOKEN" | gh secret set INSTAGRAMACCESSTOKEN --repo "$GITHUB_REPOSITORY"
-    echo "Successfully refreshed and updated the Instagram access token secret."
+    if echo "$NEW_TOKEN" | gh secret set INSTAGRAMACCESSTOKEN --repo "$GITHUB_REPOSITORY"; then
+      echo "Successfully refreshed and updated the Instagram access token secret."
+    else
+      echo "Error: Instagram token refresh succeeded, but updating the GitHub secret failed."
+      exit 1
+    fi
   else
     # If it's not time to refresh yet, Instagram returns an error or the same token.
     # We don't want to fail the whole script, so we just log it.
-    echo "Token renewal skipped or failed. Response: $RESPONSE"
+    echo "Instagram token renewal was not available this run."
   fi
 else
   echo "GH_TOKEN not set. Skipping token renewal step."
 fi
+
+# Always reach token renewal, even when no new posts were published.
+if [ -f "assets/instagram_feed.json" ] && cmp -s "$TMP_JSON" assets/instagram_feed.json; then
+  echo "No new Instagram posts detected."
+  exit 0
+fi
+
+# Download every new image before changing the feed that visitors will read.
+post_count=0
+while IFS= read -r post; do
+  post_count=$((post_count + 1))
+  id=$(echo "$post" | jq -r '.id')
+  if ! [[ "$id" =~ ^[0-9]+$ ]]; then
+    echo "Error: Instagram returned an invalid post ID."
+    exit 1
+  fi
+  media_type=$(echo "$post" | jq -r '.media_type')
+  if [ "$media_type" = "VIDEO" ]; then
+    url=$(echo "$post" | jq -r '.thumbnail_url // .media_url')
+  else
+    url=$(echo "$post" | jq -r '.media_url')
+  fi
+  if [ -z "$url" ] || [ "$url" = "null" ] || ! fetch_with_retry "$url" "$TMP_DIR/$id.jpg"; then
+    echo "Error: Could not download Instagram image $id. Keeping the existing feed."
+    exit 1
+  fi
+done < <(echo "$response" | jq -c '.data | limit(4; .[])')
+
+if [ "$post_count" -eq 0 ]; then
+  echo "Error: Instagram returned no downloadable posts. Keeping the existing feed."
+  exit 1
+fi
+
+mkdir -p assets/ig_media
+for image in "$TMP_DIR"/*.jpg; do
+  if ! mv "$image" assets/ig_media/; then
+    echo "Error: Could not install Instagram image. Keeping the existing feed."
+    exit 1
+  fi
+done
+if ! mv "$TMP_JSON" assets/instagram_feed.json; then
+  echo "Error: Could not install the Instagram feed."
+  exit 1
+fi
+echo "Successfully updated the Instagram feed and images."
