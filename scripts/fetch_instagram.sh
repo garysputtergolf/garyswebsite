@@ -84,8 +84,7 @@ if [ -n "$GH_TOKEN" ]; then
     elif echo "$NEW_TOKEN" | gh secret set INSTAGRAMACCESSTOKEN --repo "$GITHUB_REPOSITORY"; then
       echo "Successfully refreshed and updated the Instagram access token secret."
     else
-      echo "Error: Instagram token refresh succeeded, but updating the GitHub secret failed."
-      exit 1
+      echo "::warning::Instagram token refresh succeeded, but GH_PAT cannot update the repository secret. The feed will continue using the current token until its GitHub permissions are fixed."
     fi
   else
     # If it's not time to refresh yet, Instagram returns an error or the same token.
